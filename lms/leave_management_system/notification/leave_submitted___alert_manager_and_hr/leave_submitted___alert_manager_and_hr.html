@@ -1,0 +1,113 @@
+<div style="font-family: Georgia, 'Times New Roman', serif; max-width: 620px; margin: auto; color: #2c2c2c; line-height: 1.8;">
+
+  <!-- Header -->
+  <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); padding: 35px 40px; border-radius: 10px 10px 0 0;">
+    <p style="margin: 0; color: #a0c4ff; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;">Leave Management System</p>
+    <h1 style="margin: 8px 0 0 0; color: #ffffff; font-size: 22px; font-weight: normal;">Leave Approval Required</h1>
+  </div>
+
+  <!-- Body -->
+  <div style="background: #ffffff; padding: 40px; border-left: 1px solid #e0e0e0; border-right: 1px solid #e0e0e0;">
+
+    <p style="margin: 0 0 20px 0; font-size: 15px;">Dear Manager,</p>
+
+    <p style="margin: 0 0 16px 0; font-size: 15px;">
+      I hope this message finds you well. This is to inform you that
+      <strong>{{ doc.employee_name }}</strong> from the
+      <strong>{{ doc.department }}</strong> department has submitted a leave request
+      that requires your attention and approval.
+    </p>
+
+    <p style="margin: 0 0 24px 0; font-size: 15px;">
+      Please find the details of the leave application below.
+    </p>
+
+    <!-- Details Block -->
+    <div style="background: #f7f9fc; border-left: 4px solid #4B6CB7; border-radius: 0 8px 8px 0; padding: 24px 28px; margin: 0 0 28px 0;">
+
+      <p style="margin: 0 0 10px 0; font-size: 15px;">
+        <span style="color: #888; display: inline-block; width: 150px;">Employee Name</span>
+        <strong>{{ doc.employee_name }}</strong>
+      </p>
+
+      <p style="margin: 0 0 10px 0; font-size: 15px;">
+        <span style="color: #888; display: inline-block; width: 150px;">Designation</span>
+        <strong>{{ doc.designation }}</strong>
+      </p>
+
+      <p style="margin: 0 0 10px 0; font-size: 15px;">
+        <span style="color: #888; display: inline-block; width: 150px;">Department</span>
+        <strong>{{ doc.department }}</strong>
+      </p>
+
+      <p style="margin: 0 0 10px 0; font-size: 15px;">
+        <span style="color: #888; display: inline-block; width: 150px;">Leave Type</span>
+        <strong>{{ doc.leave_type }}</strong>
+      </p>
+
+      <p style="margin: 0 0 10px 0; font-size: 15px;">
+        <span style="color: #888; display: inline-block; width: 150px;">From Date</span>
+        <strong>{{ doc.from_date }}</strong>
+      </p>
+
+      <p style="margin: 0 0 10px 0; font-size: 15px;">
+        <span style="color: #888; display: inline-block; width: 150px;">To Date</span>
+        <strong>{{ doc.to_date }}</strong>
+      </p>
+
+      <p style="margin: 0 0 10px 0; font-size: 15px;">
+        <span style="color: #888; display: inline-block; width: 150px;">Total Days</span>
+        <strong>{{ doc.total_days }} working day(s)</strong>
+      </p>
+
+      <p style="margin: 0 0 10px 0; font-size: 15px;">
+        <span style="color: #888; display: inline-block; width: 150px;">Application Date</span>
+        <strong>{{ doc.application_date }}</strong>
+      </p>
+
+      <p style="margin: 0; font-size: 15px;">
+        <span style="color: #888; display: inline-block; width: 150px;">Reason</span>
+        <strong>{{ doc.reason }}</strong>
+      </p>
+
+    </div>
+
+    <p style="margin: 0 0 16px 0; font-size: 15px;">
+      Kindly log in to the Leave Management System at your earliest convenience
+      to review this application and take the appropriate action — either
+      <strong>Approve</strong> or <strong>Reject</strong> the request.
+    </p>
+
+    <p style="margin: 0 0 30px 0; font-size: 15px;">
+      Please note that timely action ensures the employee can plan their schedule
+      accordingly. If you have any concerns regarding this request, feel free to
+      reach out to the employee directly.
+    </p>
+
+    <!-- CTA Button -->
+    <div style="text-align: center; margin: 30px 0;">
+      <a href="{{ frappe.utils.get_url() }}/app/leave-application-details/{{ doc.name }}"
+         style="display: inline-block; background: #4B6CB7; color: #ffffff;
+                padding: 14px 36px; border-radius: 6px; text-decoration: none;
+                font-size: 15px; font-family: Arial, sans-serif; letter-spacing: 0.5px;">
+        Review Leave Application
+      </a>
+    </div>
+
+    <p style="margin: 30px 0 0 0; font-size: 15px;">
+      Warm regards,<br>
+      <strong>Leave Management System</strong><br>
+      <span style="color: #888; font-size: 13px;">This is an automated notification. Please do not reply to this email.</span>
+    </p>
+
+  </div>
+
+  <!-- Footer -->
+  <div style="background: #f0f0f0; padding: 18px 40px; border-radius: 0 0 10px 10px; border: 1px solid #e0e0e0; border-top: none;">
+    <p style="margin: 0; font-size: 12px; color: #999; text-align: center;">
+      © {{ frappe.utils.now_datetime().year }} Leave Management System. All rights reserved.<br>
+      This email was generated automatically. Please do not reply.
+    </p>
+  </div>
+
+</div>

@@ -1,0 +1,30 @@
+{
+ "attach_files": "",
+ "attach_print": 0,
+ "channel": "Email",
+ "condition": "doc.status == \"Approved\"",
+ "creation": "2026-04-22 14:49:29.758643",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Leave Application Details",
+ "enabled": 1,
+ "event": "Save",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "{% set balance = frappe.db.get_value(\r\n    \"Leave Balance\",\r\n    {\"employee\": doc.employee, \"leave_type\": doc.leave_type},\r\n    [\"remaining_leaves\", \"used_leave\", \"total_leaves\"],\r\n    as_dict=True\r\n) %}\r\n\r\n<div style=\"font-family: Georgia, 'Times New Roman', serif; max-width: 620px; margin: auto; color: #2c2c2c; line-height: 1.8;\">\r\n\r\n  <!-- Header -->\r\n  <div style=\"background: linear-gradient(135deg, #134e5e, #71b280); padding: 35px 40px; border-radius: 10px 10px 0 0;\">\r\n    <p style=\"margin: 0; color: #c8f7dc; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;\">Leave Management System</p>\r\n    <h1 style=\"margin: 8px 0 0 0; color: #ffffff; font-size: 22px; font-weight: normal;\">Your Leave has been Approved \u2705</h1>\r\n  </div>\r\n\r\n  <!-- Body -->\r\n  <div style=\"background: #ffffff; padding: 40px; border-left: 1px solid #e0e0e0; border-right: 1px solid #e0e0e0;\">\r\n\r\n    <p style=\"margin: 0 0 20px 0; font-size: 15px;\">Dear <strong>{{ doc.employee_name }}</strong>,</p>\r\n\r\n    <p style=\"margin: 0 0 16px 0; font-size: 15px;\">\r\n      We are pleased to inform you that your leave request has been\r\n      <strong style=\"color: #28a745;\">reviewed and approved</strong> by your reporting manager.\r\n      You may proceed with your planned leave as per the details mentioned below.\r\n    </p>\r\n\r\n    <!-- Details Block -->\r\n    <div style=\"background: #f7fdf9; border-left: 4px solid #28a745; border-radius: 0 8px 8px 0; padding: 24px 28px; margin: 24px 0;\">\r\n\r\n      <p style=\"margin: 0 0 10px 0; font-size: 15px;\">\r\n        <span style=\"color: #888; display: inline-block; width: 150px;\">Leave Type</span>\r\n        <strong>{{ doc.leave_type }}</strong>\r\n      </p>\r\n\r\n      <p style=\"margin: 0 0 10px 0; font-size: 15px;\">\r\n        <span style=\"color: #888; display: inline-block; width: 150px;\">From Date</span>\r\n        <strong>{{ doc.from_date }}</strong>\r\n      </p>\r\n\r\n      <p style=\"margin: 0 0 10px 0; font-size: 15px;\">\r\n        <span style=\"color: #888; display: inline-block; width: 150px;\">To Date</span>\r\n        <strong>{{ doc.to_date }}</strong>\r\n      </p>\r\n\r\n      <p style=\"margin: 0 0 10px 0; font-size: 15px;\">\r\n        <span style=\"color: #888; display: inline-block; width: 150px;\">Total Days</span>\r\n        <strong>{{ doc.total_days }} working day(s)</strong>\r\n      </p>\r\n\r\n      <p style=\"margin: 0; font-size: 15px;\">\r\n        <span style=\"color: #888; display: inline-block; width: 150px;\">Approved By</span>\r\n        <strong>{{ doc.reviewed_by or \"Your Manager\" }}</strong>\r\n      </p>\r\n\r\n    </div>\r\n\r\n    <!-- Leave Balance Block -->\r\n    {% if balance %}\r\n    <p style=\"margin: 28px 0 12px 0; font-size: 15px;\">\r\n      Here is a summary of your updated <strong>{{ doc.leave_type }}</strong> balance\r\n      for your reference:\r\n    </p>\r\n\r\n    <div style=\"background: #f7f9fc; border-radius: 8px; padding: 24px 28px; margin: 0 0 28px 0;\">\r\n\r\n      <p style=\"margin: 0 0 10px 0; font-size: 15px;\">\r\n        <span style=\"color: #888; display: inline-block; width: 180px;\">Total Entitled Leaves</span>\r\n        <strong>{{ balance.total_leaves }} days</strong>\r\n      </p>\r\n\r\n      <p style=\"margin: 0 0 10px 0; font-size: 15px;\">\r\n        <span style=\"color: #888; display: inline-block; width: 180px;\">Leaves Used So Far</span>\r\n        <strong style=\"color: #e67e00;\">{{ balance.used_leave }} days</strong>\r\n      </p>\r\n\r\n      <p style=\"margin: 0; font-size: 15px;\">\r\n        <span style=\"color: #888; display: inline-block; width: 180px;\">Remaining Balance</span>\r\n        <strong style=\"color: #28a745; font-size: 17px;\">{{ balance.remaining_leaves }} days</strong>\r\n      </p>\r\n\r\n    </div>\r\n    {% endif %}\r\n\r\n    <p style=\"margin: 0 0 16px 0; font-size: 15px;\">\r\n      We kindly request you to ensure a smooth handover of your responsibilities\r\n      before proceeding on leave. Please keep your team and manager informed\r\n      of any pending tasks or escalation points.\r\n    </p>\r\n\r\n    <p style=\"margin: 0 0 30px 0; font-size: 15px;\">\r\n      We wish you a restful and refreshing time off. Should you require any\r\n      assistance, please feel free to reach out to the HR department.\r\n    </p>\r\n\r\n    <p style=\"margin: 30px 0 0 0; font-size: 15px;\">\r\n      Warm regards,<br>\r\n      <strong>HR &amp; Leave Management Team</strong><br>\r\n      <span style=\"color: #888; font-size: 13px;\">This is an automated notification. Please do not reply to this email.</span>\r\n    </p>\r\n\r\n  </div>\r\n\r\n  <!-- Footer -->\r\n  <div style=\"background: #f0f0f0; padding: 18px 40px; border-radius: 0 0 10px 10px; border: 1px solid #e0e0e0; border-top: none;\">\r\n    <p style=\"margin: 0; font-size: 12px; color: #999; text-align: center;\">\r\n      \u00a9 {{ frappe.utils.now_datetime().year }} Leave Management System. All rights reserved.<br>\r\n      This email was generated automatically. Please do not reply.\r\n    </p>\r\n  </div>\r\n\r\n</div>",
+ "message_type": "HTML",
+ "modified": "2026-04-22 14:49:29.758643",
+ "modified_by": "Administrator",
+ "module": "Leave Management System",
+ "name": "Leave Approved - Alert Employee and HR",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_document_field": "employee_email"
+  }
+ ],
+ "send_system_notification": 0,
+ "send_to_all_assignees": 0,
+ "subject": "Your Leave Request has been Approved \u2014 {{ doc.employee_name }}"
+}

@@ -1,0 +1,111 @@
+{% set balance = frappe.db.get_value(
+    "Leave Balance",
+    {"employee": doc.employee, "leave_type": doc.leave_type},
+    ["remaining_leaves", "used_leave", "total_leaves"],
+    as_dict=True
+) %}
+
+<div style="font-family: Georgia, 'Times New Roman', serif; max-width: 620px; margin: auto; color: #2c2c2c; line-height: 1.8;">
+
+  <!-- Header -->
+  <div style="background: linear-gradient(135deg, #134e5e, #71b280); padding: 35px 40px; border-radius: 10px 10px 0 0;">
+    <p style="margin: 0; color: #c8f7dc; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;">Leave Management System</p>
+    <h1 style="margin: 8px 0 0 0; color: #ffffff; font-size: 22px; font-weight: normal;">Your Leave has been Approved ✅</h1>
+  </div>
+
+  <!-- Body -->
+  <div style="background: #ffffff; padding: 40px; border-left: 1px solid #e0e0e0; border-right: 1px solid #e0e0e0;">
+
+    <p style="margin: 0 0 20px 0; font-size: 15px;">Dear <strong>{{ doc.employee_name }}</strong>,</p>
+
+    <p style="margin: 0 0 16px 0; font-size: 15px;">
+      We are pleased to inform you that your leave request has been
+      <strong style="color: #28a745;">reviewed and approved</strong> by your reporting manager.
+      You may proceed with your planned leave as per the details mentioned below.
+    </p>
+
+    <!-- Details Block -->
+    <div style="background: #f7fdf9; border-left: 4px solid #28a745; border-radius: 0 8px 8px 0; padding: 24px 28px; margin: 24px 0;">
+
+      <p style="margin: 0 0 10px 0; font-size: 15px;">
+        <span style="color: #888; display: inline-block; width: 150px;">Leave Type</span>
+        <strong>{{ doc.leave_type }}</strong>
+      </p>
+
+      <p style="margin: 0 0 10px 0; font-size: 15px;">
+        <span style="color: #888; display: inline-block; width: 150px;">From Date</span>
+        <strong>{{ doc.from_date }}</strong>
+      </p>
+
+      <p style="margin: 0 0 10px 0; font-size: 15px;">
+        <span style="color: #888; display: inline-block; width: 150px;">To Date</span>
+        <strong>{{ doc.to_date }}</strong>
+      </p>
+
+      <p style="margin: 0 0 10px 0; font-size: 15px;">
+        <span style="color: #888; display: inline-block; width: 150px;">Total Days</span>
+        <strong>{{ doc.total_days }} working day(s)</strong>
+      </p>
+
+      <p style="margin: 0; font-size: 15px;">
+        <span style="color: #888; display: inline-block; width: 150px;">Approved By</span>
+        <strong>{{ doc.reviewed_by or "Your Manager" }}</strong>
+      </p>
+
+    </div>
+
+    <!-- Leave Balance Block -->
+    {% if balance %}
+    <p style="margin: 28px 0 12px 0; font-size: 15px;">
+      Here is a summary of your updated <strong>{{ doc.leave_type }}</strong> balance
+      for your reference:
+    </p>
+
+    <div style="background: #f7f9fc; border-radius: 8px; padding: 24px 28px; margin: 0 0 28px 0;">
+
+      <p style="margin: 0 0 10px 0; font-size: 15px;">
+        <span style="color: #888; display: inline-block; width: 180px;">Total Entitled Leaves</span>
+        <strong>{{ balance.total_leaves }} days</strong>
+      </p>
+
+      <p style="margin: 0 0 10px 0; font-size: 15px;">
+        <span style="color: #888; display: inline-block; width: 180px;">Leaves Used So Far</span>
+        <strong style="color: #e67e00;">{{ balance.used_leave }} days</strong>
+      </p>
+
+      <p style="margin: 0; font-size: 15px;">
+        <span style="color: #888; display: inline-block; width: 180px;">Remaining Balance</span>
+        <strong style="color: #28a745; font-size: 17px;">{{ balance.remaining_leaves }} days</strong>
+      </p>
+
+    </div>
+    {% endif %}
+
+    <p style="margin: 0 0 16px 0; font-size: 15px;">
+      We kindly request you to ensure a smooth handover of your responsibilities
+      before proceeding on leave. Please keep your team and manager informed
+      of any pending tasks or escalation points.
+    </p>
+
+    <p style="margin: 0 0 30px 0; font-size: 15px;">
+      We wish you a restful and refreshing time off. Should you require any
+      assistance, please feel free to reach out to the HR department.
+    </p>
+
+    <p style="margin: 30px 0 0 0; font-size: 15px;">
+      Warm regards,<br>
+      <strong>HR &amp; Leave Management Team</strong><br>
+      <span style="color: #888; font-size: 13px;">This is an automated notification. Please do not reply to this email.</span>
+    </p>
+
+  </div>
+
+  <!-- Footer -->
+  <div style="background: #f0f0f0; padding: 18px 40px; border-radius: 0 0 10px 10px; border: 1px solid #e0e0e0; border-top: none;">
+    <p style="margin: 0; font-size: 12px; color: #999; text-align: center;">
+      © {{ frappe.utils.now_datetime().year }} Leave Management System. All rights reserved.<br>
+      This email was generated automatically. Please do not reply.
+    </p>
+  </div>
+
+</div>

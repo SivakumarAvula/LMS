@@ -1,0 +1,125 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "Leave_Balances-.###",
+ "creation": "2026-04-20 12:25:56.759401",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "leave_balance_section",
+  "employee_id",
+  "full_name",
+  "department",
+  "employee_type",
+  "column_break_igfm",
+  "total_leaves",
+  "used_leave",
+  "remaining_leaves",
+  "section_break_aemj",
+  "leave_type_name",
+  "column_break_lxcc",
+  "year"
+ ],
+ "fields": [
+  {
+   "fieldname": "total_leaves",
+   "fieldtype": "Float",
+   "label": "Total Leaves"
+  },
+  {
+   "fieldname": "used_leave",
+   "fieldtype": "Float",
+   "label": "Used Leave"
+  },
+  {
+   "fieldname": "remaining_leaves",
+   "fieldtype": "Float",
+   "label": "Remaining Leaves"
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "label": "Year"
+  },
+  {
+   "fieldname": "leave_balance_section",
+   "fieldtype": "Section Break",
+   "label": "Employee Info"
+  },
+  {
+   "fieldname": "section_break_aemj",
+   "fieldtype": "Section Break",
+   "label": "Leave Info"
+  },
+  {
+   "fetch_from": "employee_id.department",
+   "fieldname": "department",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": " Department",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_igfm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_lxcc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "employee_id",
+   "fieldtype": "Link",
+   "label": "Employee ID",
+   "options": "Employee Details"
+  },
+  {
+   "fieldname": "leave_type_name",
+   "fieldtype": "Link",
+   "label": "Leave Type",
+   "options": "Leave Type Details"
+  },
+  {
+   "fetch_from": "employee_id.full_name",
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "label": "Employee Name"
+  },
+  {
+   "fetch_from": "employee_id.employee_type",
+   "fieldname": "employee_type",
+   "fieldtype": "Data",
+   "label": "Employee Type"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-24 11:14:38.543408",
+ "modified_by": "Administrator",
+ "module": "Leave Management System",
+ "name": "Leave Balance",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "full_name"
+}

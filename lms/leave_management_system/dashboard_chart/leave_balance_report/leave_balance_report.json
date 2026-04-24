@@ -1,0 +1,36 @@
+{
+ "chart_name": "Leave Balance Report",
+ "chart_type": "Report",
+ "creation": "2026-04-22 17:15:18.013637",
+ "currency": "",
+ "custom_options": "{\"x_field\": \"employee_id\", \"chart_type\": \"Bar\", \"y_axis_fields\": [{\"idx\": 1, \"__islocal\": true, \"y_field\": \"remaining_leaves\", \"color\": \"#8427db\", \"name\": \"rbktmus8\"}], \"y_fields\": [\"remaining_leaves\"], \"colors\": [\"#8427db\"]}",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "dynamic_filters_json": "{}",
+ "filters_json": "{}",
+ "group_by_type": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "modified": "2026-04-22 17:19:34.429529",
+ "modified_by": "Administrator",
+ "module": "Leave Management System",
+ "name": "Leave Balance Report",
+ "number_of_groups": 0,
+ "owner": "Administrator",
+ "report_name": "Leave Balance Report",
+ "roles": [],
+ "show_values_over_chart": 0,
+ "time_interval": "Yearly",
+ "timeseries": 0,
+ "timespan": "Last Year",
+ "type": "Bar",
+ "use_report_chart": 0,
+ "x_field": "employee_id",
+ "y_axis": [
+  {
+   "color": "#8427db",
+   "y_field": "remaining_leaves"
+  }
+ ]
+}

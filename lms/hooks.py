@@ -247,3 +247,25 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+doc_events = {
+    "Leave Application Details": {
+        "after_insert": "lms.leave_management_system.events.leave_application_events.after_insert",
+        "on_update":    "lms.leave_management_system.events.leave_application_events.on_update",
+        "on_cancel":    "lms.leave_management_system.events.leave_application_events.on_cancel",
+    }
+}
+
+# ─────────────────────────────────────────
+# Scheduled Jobs
+# ─────────────────────────────────────────
+scheduler_events = {
+    "daily": [
+        "lms.leave_management_system.tasks.send_pending_reminders"
+    ],
+    "monthly": [
+        "lms.leave_management_system.tasks.update_monthly_balances"
+    ]
+}
+
+
+

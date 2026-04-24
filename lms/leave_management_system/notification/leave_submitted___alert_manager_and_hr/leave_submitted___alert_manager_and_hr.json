@@ -1,0 +1,30 @@
+{
+ "attach_files": "",
+ "attach_print": 0,
+ "channel": "Email",
+ "condition": "doc.status == \"Pending\"",
+ "creation": "2026-04-22 12:31:02.633882",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Leave Application Details",
+ "enabled": 1,
+ "event": "Save",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "<div style=\"font-family: Georgia, 'Times New Roman', serif; max-width: 620px; margin: auto; color: #2c2c2c; line-height: 1.8;\">\n\n  <!-- Header -->\n  <div style=\"background: linear-gradient(135deg, #1a1a2e, #16213e); padding: 35px 40px; border-radius: 10px 10px 0 0;\">\n    <p style=\"margin: 0; color: #a0c4ff; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;\">Leave Management System</p>\n    <h1 style=\"margin: 8px 0 0 0; color: #ffffff; font-size: 22px; font-weight: normal;\">Leave Approval Required</h1>\n  </div>\n\n  <!-- Body -->\n  <div style=\"background: #ffffff; padding: 40px; border-left: 1px solid #e0e0e0; border-right: 1px solid #e0e0e0;\">\n\n    <p style=\"margin: 0 0 20px 0; font-size: 15px;\">Dear Manager,</p>\n\n    <p style=\"margin: 0 0 16px 0; font-size: 15px;\">\n      I hope this message finds you well. This is to inform you that\n      <strong>{{ doc.employee_name }}</strong> from the\n      <strong>{{ doc.department }}</strong> department has submitted a leave request\n      that requires your attention and approval.\n    </p>\n\n    <p style=\"margin: 0 0 24px 0; font-size: 15px;\">\n      Please find the details of the leave application below.\n    </p>\n\n    <!-- Details Block -->\n    <div style=\"background: #f7f9fc; border-left: 4px solid #4B6CB7; border-radius: 0 8px 8px 0; padding: 24px 28px; margin: 0 0 28px 0;\">\n\n      <p style=\"margin: 0 0 10px 0; font-size: 15px;\">\n        <span style=\"color: #888; display: inline-block; width: 150px;\">Employee Name</span>\n        <strong>{{ doc.employee_name }}</strong>\n      </p>\n\n      <p style=\"margin: 0 0 10px 0; font-size: 15px;\">\n        <span style=\"color: #888; display: inline-block; width: 150px;\">Designation</span>\n        <strong>{{ doc.designation }}</strong>\n      </p>\n\n      <p style=\"margin: 0 0 10px 0; font-size: 15px;\">\n        <span style=\"color: #888; display: inline-block; width: 150px;\">Department</span>\n        <strong>{{ doc.department }}</strong>\n      </p>\n\n      <p style=\"margin: 0 0 10px 0; font-size: 15px;\">\n        <span style=\"color: #888; display: inline-block; width: 150px;\">Leave Type</span>\n        <strong>{{ doc.leave_type }}</strong>\n      </p>\n\n      <p style=\"margin: 0 0 10px 0; font-size: 15px;\">\n        <span style=\"color: #888; display: inline-block; width: 150px;\">From Date</span>\n        <strong>{{ doc.from_date }}</strong>\n      </p>\n\n      <p style=\"margin: 0 0 10px 0; font-size: 15px;\">\n        <span style=\"color: #888; display: inline-block; width: 150px;\">To Date</span>\n        <strong>{{ doc.to_date }}</strong>\n      </p>\n\n      <p style=\"margin: 0 0 10px 0; font-size: 15px;\">\n        <span style=\"color: #888; display: inline-block; width: 150px;\">Total Days</span>\n        <strong>{{ doc.total_days }} working day(s)</strong>\n      </p>\n\n      <p style=\"margin: 0 0 10px 0; font-size: 15px;\">\n        <span style=\"color: #888; display: inline-block; width: 150px;\">Application Date</span>\n        <strong>{{ doc.application_date }}</strong>\n      </p>\n\n      <p style=\"margin: 0; font-size: 15px;\">\n        <span style=\"color: #888; display: inline-block; width: 150px;\">Reason</span>\n        <strong>{{ doc.reason }}</strong>\n      </p>\n\n    </div>\n\n    <p style=\"margin: 0 0 16px 0; font-size: 15px;\">\n      Kindly log in to the Leave Management System at your earliest convenience\n      to review this application and take the appropriate action \u2014 either\n      <strong>Approve</strong> or <strong>Reject</strong> the request.\n    </p>\n\n    <p style=\"margin: 0 0 30px 0; font-size: 15px;\">\n      Please note that timely action ensures the employee can plan their schedule\n      accordingly. If you have any concerns regarding this request, feel free to\n      reach out to the employee directly.\n    </p>\n\n    <!-- CTA Button -->\n    <div style=\"text-align: center; margin: 30px 0;\">\n      <a href=\"{{ frappe.utils.get_url() }}/app/leave-application-details/{{ doc.name }}\"\n         style=\"display: inline-block; background: #4B6CB7; color: #ffffff;\n                padding: 14px 36px; border-radius: 6px; text-decoration: none;\n                font-size: 15px; font-family: Arial, sans-serif; letter-spacing: 0.5px;\">\n        Review Leave Application\n      </a>\n    </div>\n\n    <p style=\"margin: 30px 0 0 0; font-size: 15px;\">\n      Warm regards,<br>\n      <strong>Leave Management System</strong><br>\n      <span style=\"color: #888; font-size: 13px;\">This is an automated notification. Please do not reply to this email.</span>\n    </p>\n\n  </div>\n\n  <!-- Footer -->\n  <div style=\"background: #f0f0f0; padding: 18px 40px; border-radius: 0 0 10px 10px; border: 1px solid #e0e0e0; border-top: none;\">\n    <p style=\"margin: 0; font-size: 12px; color: #999; text-align: center;\">\n      \u00a9 {{ frappe.utils.now_datetime().year }} Leave Management System. All rights reserved.<br>\n      This email was generated automatically. Please do not reply.\n    </p>\n  </div>\n\n</div>",
+ "message_type": "HTML",
+ "modified": "2026-04-23 16:44:03.088956",
+ "modified_by": "Administrator",
+ "module": "Leave Management System",
+ "name": "Leave Submitted - Alert Manager and HR",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_document_field": "manager_email"
+  }
+ ],
+ "send_system_notification": 0,
+ "send_to_all_assignees": 0,
+ "subject": "New Leave Request from {{ doc.employee_name }} \u2014 Action Required"
+}
