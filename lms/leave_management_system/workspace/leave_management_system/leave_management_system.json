@@ -1,0 +1,183 @@
+{
+ "charts": [
+  {
+   "chart_name": "Number Of Employees Based On Department",
+   "label": "Employees"
+  },
+  {
+   "chart_name": "Leave Types",
+   "label": "Leave Types"
+  }
+ ],
+ "content": "[{\"id\":\"Tg-iSauBvT\",\"type\":\"custom_block\",\"data\":{\"custom_block_name\":\"Hero Header Banner\",\"col\":12}},{\"id\":\"J-QjGRLJJp\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"OJF5WNkbXy\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Employees\",\"col\":3}},{\"id\":\"0-kbq-FDbA\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Approved Leaves\",\"col\":3}},{\"id\":\"atfqIIvjU2\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Pending Leaves\",\"col\":3}},{\"id\":\"WeFgw7ws7f\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Rejected Leaves\",\"col\":3}},{\"id\":\"eYdoY9Cp2p\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"wt9IQlKmVA\",\"type\":\"custom_block\",\"data\":{\"custom_block_name\":\"Quick Action Buttons\",\"col\":12}},{\"id\":\"RqVrH46a5K\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"mFg9DFKAMD\",\"type\":\"card\",\"data\":{\"card_name\":\"Leave Application \",\"col\":3}},{\"id\":\"bDSl5reWZi\",\"type\":\"card\",\"data\":{\"card_name\":\"Employees\",\"col\":3}},{\"id\":\"mrDBEGk_IO\",\"type\":\"card\",\"data\":{\"card_name\":\"Leave Type\",\"col\":3}},{\"id\":\"FUfERObDYV\",\"type\":\"card\",\"data\":{\"card_name\":\"Leave Balance\",\"col\":3}},{\"id\":\"vhIFdMy1La\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"BHj0VLMMjm\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"LMS Dashboard\",\"col\":4}},{\"id\":\"bp69LrysLZ\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Leave Application Report\",\"col\":4}},{\"id\":\"cy9eQ-hM0c\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Leave Balance Report\",\"col\":4}},{\"id\":\"OM8fXakTlW\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"ZgRRbE0Uab\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Employees\",\"col\":6}},{\"id\":\"4rOnVSAiQM\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Leave Types\",\"col\":6}},{\"id\":\"1dgK8nC7Kp\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"_5sMwuSLz0\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Leave application Status\",\"col\":4}},{\"id\":\"dnIBwAtFQ7\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"tfU4ieMrK2\",\"type\":\"custom_block\",\"data\":{\"custom_block_name\":\"Public Holidays 2026\",\"col\":12}},{\"id\":\"yN_pEqiAs_\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"0yGCWGOmC6\",\"type\":\"custom_block\",\"data\":{\"custom_block_name\":\"Employee Type Entitlements Table\",\"col\":12}},{\"id\":\"SUS8u5UiVH\",\"type\":\"custom_block\",\"data\":{\"custom_block_name\":\"Footer Banner\",\"col\":12}}]",
+ "creation": "2026-04-24 11:36:19.426053",
+ "custom_blocks": [
+  {
+   "custom_block_name": "Hero Header Banner",
+   "label": "Hero Header Banner"
+  },
+  {
+   "custom_block_name": "Quick Action Buttons",
+   "label": "Quick Action Buttons"
+  },
+  {
+   "custom_block_name": "Public Holidays 2026",
+   "label": "Public Holidays 2026"
+  },
+  {
+   "custom_block_name": "Employee Type Entitlements Table",
+   "label": "Employee Type Entitlements Table"
+  },
+  {
+   "custom_block_name": "Footer Banner",
+   "label": "Footer Banner"
+  }
+ ],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "criticize",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Leave Management System",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Leave Application ",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Leave Application ",
+   "link_count": 0,
+   "link_to": "Leave Application Details",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Employees",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Employees",
+   "link_count": 0,
+   "link_to": "Employee Details",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Leave Type",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Leave Type",
+   "link_count": 0,
+   "link_to": "Leave Type Details",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Leave Balance",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Leave Balance",
+   "link_count": 0,
+   "link_to": "Leave Balance",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-04-25 11:54:07.619253",
+ "modified_by": "Administrator",
+ "module": "Leave Management System",
+ "name": "Leave Management System",
+ "number_cards": [
+  {
+   "label": "Total Employees",
+   "number_card_name": "Total Employees-1"
+  },
+  {
+   "label": "Total Approved Leaves",
+   "number_card_name": "Total Approved Leaves"
+  },
+  {
+   "label": "Total Pending Leaves",
+   "number_card_name": "Total Pending Leaves"
+  },
+  {
+   "label": "Total Rejected Leaves",
+   "number_card_name": "Total Rejected Leaves"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [
+  {
+   "document_type": "Leave Application Details",
+   "label": "Leave application Status",
+   "quick_list_filter": "[]"
+  }
+ ],
+ "roles": [],
+ "sequence_id": 2.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "LMS Dashboard",
+   "link_to": "Leave Management System Dashboard",
+   "type": "Dashboard"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Leave Application Report",
+   "link_to": "Leave Application Report",
+   "report_ref_doctype": "Leave Application Details",
+   "type": "Report"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Leave Balance Report",
+   "link_to": "Leave Balance Report",
+   "report_ref_doctype": "Leave Balance",
+   "type": "Report"
+  }
+ ],
+ "title": "Leave Management System"
+}

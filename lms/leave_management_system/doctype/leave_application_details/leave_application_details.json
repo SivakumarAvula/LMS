@@ -8,7 +8,9 @@
  "field_order": [
   "section_break_mkib",
   "application_id",
+  "column_break_scnu",
   "application_date",
+  "column_break_zmar",
   "manager_email",
   "section_break_efxh",
   "employee_id",
@@ -31,7 +33,7 @@
   "documents",
   "approval_details_section",
   "status",
-  "reviewed_by",
+  "column_break_rwjw",
   "rejection_reason"
  ],
  "fields": [
@@ -139,11 +141,6 @@
    "label": "Approval Details"
   },
   {
-   "fieldname": "reviewed_by",
-   "fieldtype": "Data",
-   "label": "Reviewed By"
-  },
-  {
    "fieldname": "rejection_reason",
    "fieldtype": "Small Text",
    "label": "Rejection Reason"
@@ -196,13 +193,25 @@
    "label": "Manager Email",
    "options": "Email",
    "read_only": 1
+  },
+  {
+   "fieldname": "column_break_scnu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_zmar",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_rwjw",
+   "fieldtype": "Column Break"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-04-23 16:42:54.215087",
+ "modified": "2026-04-25 18:50:11.697401",
  "modified_by": "Administrator",
  "module": "Leave Management System",
  "name": "Leave Application Details",

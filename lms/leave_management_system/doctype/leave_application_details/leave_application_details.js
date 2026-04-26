@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────
-// Public Holidays — Add your company holidays
+// Public Holidays
 // ─────────────────────────────────────────
 const PUBLIC_HOLIDAYS = [
     '2026-01-01', // New Year
@@ -23,6 +23,18 @@ const LEAVE_LIMITS = {
     'Loss of Pay':     { max_days: 5,   label: '5 days' }
 };
 
+// ✅ Global flag — prevents any duplicate popup from firing
+let _popup_shown = false;
+
+function show_popup(opts) {
+    // If a popup was just shown, block duplicates for 300ms
+    if (_popup_shown) return;
+    _popup_shown = true;
+    frappe.msgprint(opts);
+    setTimeout(function() { _popup_shown = false; }, 300);
+}
+
+// ─────────────────────────────────────────
 frappe.ui.form.on('Leave Application Details', {
 
     onload: function(frm) {
@@ -35,7 +47,7 @@ frappe.ui.form.on('Leave Application Details', {
         frm.set_df_property('documents', 'hidden', 1);
         frm.set_df_property('documents', 'reqd', 0);
 
-        // Auto generate Application ID for new form
+        // Auto generate Application ID
         if (frm.is_new() && !frm.doc.application_id) {
             frappe.call({
                 method: 'frappe.client.get_count',
@@ -60,8 +72,10 @@ frappe.ui.form.on('Leave Application Details', {
                 frm.set_value('employee_email', emp.company_email);
                 frm.employee_type = emp.employee_type;
                 update_leave_type_filter(frm, emp.employee_type);
-                frappe.show_alert({
-                    message: `👤 Employee Type: ${emp.employee_type}`,
+
+                show_popup({
+                    title: '👤 Employee Info',
+                    message: `Employee Type: <b>${emp.employee_type}</b>`,
                     indicator: 'blue'
                 });
             });
@@ -70,9 +84,12 @@ frappe.ui.form.on('Leave Application Details', {
 
     leave_type_name: function(frm) {
         if (frm.doc.leave_type_name) {
-            check_balance(frm);
-            toggle_document_field(frm);
             show_leave_type_info(frm);
+            // ✅ Delay check_balance so it doesn't stack with info popup
+            setTimeout(function() {
+                check_balance(frm);
+            }, 400);
+            toggle_document_field(frm);
             if (frm.doc.from_date && frm.doc.to_date) {
                 calculate_days(frm);
             }
@@ -82,17 +99,25 @@ frappe.ui.form.on('Leave Application Details', {
     from_date: function(frm) {
         let today = frappe.datetime.get_today();
         if (frm.doc.from_date < today) {
-            // ✅ Only fires here — removed duplicate from validate
-            frappe.show_alert({
+            // ✅ Use show_popup — blocks any duplicate
+            show_popup({
+                title: 'Invalid Date',
                 message: '❌ From Date cannot be a past date.',
                 indicator: 'red'
             });
-            frm.set_value('from_date', '');
+            // ✅ Delay set_value so popup shows before field clears
+            setTimeout(function() {
+                frm.set_value('from_date', '');
+            }, 100);
             return;
         }
         let warning = get_date_warning(frm.doc.from_date);
         if (warning) {
-            frappe.show_alert({ message: warning, indicator: 'orange' });
+            show_popup({
+                title: '📅 Date Notice',
+                message: warning,
+                indicator: 'orange'
+            });
         }
         calculate_days(frm);
     },
@@ -100,17 +125,24 @@ frappe.ui.form.on('Leave Application Details', {
     to_date: function(frm) {
         let today = frappe.datetime.get_today();
         if (frm.doc.to_date < today) {
-            // ✅ Only fires here — removed duplicate from validate
-            frappe.show_alert({
+            // ✅ Use show_popup — blocks any duplicate
+            show_popup({
+                title: 'Invalid Date',
                 message: '❌ To Date cannot be a past date.',
                 indicator: 'red'
             });
-            frm.set_value('to_date', '');
+            setTimeout(function() {
+                frm.set_value('to_date', '');
+            }, 100);
             return;
         }
         let warning = get_date_warning(frm.doc.to_date);
         if (warning) {
-            frappe.show_alert({ message: warning, indicator: 'orange' });
+            show_popup({
+                title: '📅 Date Notice',
+                message: warning,
+                indicator: 'orange'
+            });
         }
         calculate_days(frm);
         toggle_document_field(frm);
@@ -121,10 +153,6 @@ frappe.ui.form.on('Leave Application Details', {
     },
 
     refresh: function(frm) {
-        // ✅ REMOVED — ⏳ Waiting for Approval headline alert
-        // ✅ REMOVED — ✅ This Leave is Approved headline alert
-        // ✅ REMOVED — ❌ This Leave is Rejected headline alert
-
         frm.set_df_property('status', 'read_only', 1);
         frm.set_df_property('reviewed_by', 'read_only', 1);
         toggle_document_field(frm);
@@ -140,8 +168,6 @@ frappe.ui.form.on('Leave Application Details', {
         if (!frm.doc.from_date || !frm.doc.to_date) {
             frappe.throw('❌ Please select From Date and To Date');
         }
-        // ✅ REMOVED past date checks here — already handled in
-        //    from_date and to_date triggers above so no double popup
         if (frm.doc.to_date < frm.doc.from_date) {
             frappe.throw('❌ To Date cannot be before From Date');
         }
@@ -177,11 +203,11 @@ function is_holiday(date_str) {
 
 function get_date_warning(date_str) {
     if (is_holiday(date_str)) {
-        return `🟠 ${date_str} is a Public Holiday — will be excluded from leave count.`;
+        return `🟠 <b>${date_str}</b> is a Public Holiday — will be excluded from leave count.`;
     }
     if (is_weekend(date_str)) {
         let day_name = new Date(date_str).getDay() === 0 ? 'Sunday' : 'Saturday';
-        return `🔵 ${date_str} is a ${day_name} (Weekend) — will be excluded from leave count.`;
+        return `🔵 <b>${date_str}</b> is a ${day_name} (Weekend) — will be excluded from leave count.`;
     }
     return null;
 }
@@ -217,7 +243,7 @@ function calculate_days(frm) {
     if (!frm.doc.from_date || !frm.doc.to_date) return;
 
     if (frm.doc.to_date < frm.doc.from_date) {
-        frappe.msgprint({
+        show_popup({
             title: 'Invalid Date',
             message: '❌ To Date cannot be before From Date',
             indicator: 'red'
@@ -230,8 +256,9 @@ function calculate_days(frm) {
     if (frm.doc.leave_session === 'First Half' ||
         frm.doc.leave_session === 'Second Half') {
         frm.set_value('total_days', 0.5);
-        frappe.show_alert({
-            message: '📅 Total Days: 0.5 (Half Day)',
+        show_popup({
+            title: '📅 Half Day Leave',
+            message: 'Total Days set to <b>0.5</b> (Half Day)',
             indicator: 'green'
         });
         return;
@@ -252,7 +279,7 @@ function calculate_days(frm) {
     if (frm.doc.leave_type_name && LEAVE_LIMITS[frm.doc.leave_type_name]) {
         let limit = LEAVE_LIMITS[frm.doc.leave_type_name];
         if (working_days > limit.max_days) {
-            frappe.msgprint({
+            show_popup({
                 title: 'Exceeds Leave Limit',
                 message: `❌ <b>${frm.doc.leave_type_name}</b> allows maximum <b>${limit.label}</b> at a time.<br>You selected <b>${working_days} working days</b>.`,
                 indicator: 'red'
@@ -265,40 +292,58 @@ function calculate_days(frm) {
 
     frm.set_value('total_days', working_days);
 
-    // Show summary if weekends or holidays exist
-    if (weekends.length > 0 || holidays.length > 0) {
-        let weekend_text = weekends.length > 0
-            ? `<tr><td style="padding:8px;border:1px solid #ddd;"><b>🔵 Weekends Excluded</b></td><td style="padding:8px;border:1px solid #ddd;color:#1a73e8;">${weekends.length} day(s)<br><small>${weekends.join(', ')}</small></td></tr>`
-            : '';
+    let weekend_text = weekends.length > 0
+        ? `<tr style="background:#fff8f0;">
+               <td style="padding:8px;border:1px solid #ddd;">
+                   <b>🔵 Weekends Excluded</b>
+               </td>
+               <td style="padding:8px;border:1px solid #ddd;color:#1a73e8;">
+                   ${weekends.length} day(s)<br>
+                   <small>${weekends.join(', ')}</small>
+               </td>
+           </tr>`
+        : '';
 
-        let holiday_text = holidays.length > 0
-            ? `<tr style="background:#fff8f0;"><td style="padding:8px;border:1px solid #ddd;"><b>🟠 Holidays Excluded</b></td><td style="padding:8px;border:1px solid #ddd;color:#e67e00;">${holidays.length} day(s)<br><small>${holidays.join(', ')}</small></td></tr>`
-            : '';
+    let holiday_text = holidays.length > 0
+        ? `<tr style="background:#fff8f0;">
+               <td style="padding:8px;border:1px solid #ddd;">
+                   <b>🟠 Holidays Excluded</b>
+               </td>
+               <td style="padding:8px;border:1px solid #ddd;color:#e67e00;">
+                   ${holidays.length} day(s)<br>
+                   <small>${holidays.join(', ')}</small>
+               </td>
+           </tr>`
+        : '';
 
-        frappe.msgprint({
-            title: '📅 Leave Duration Summary',
-            message: `
-                <table style="width:100%;border-collapse:collapse;">
-                    <tr style="background:#f0f4ff;">
-                        <td style="padding:8px;border:1px solid #ddd;"><b>Total Calendar Days</b></td>
-                        <td style="padding:8px;border:1px solid #ddd;">${total_calendar} days</td>
-                    </tr>
-                    ${weekend_text}
-                    ${holiday_text}
-                    <tr style="background:#f0fff4;">
-                        <td style="padding:8px;border:1px solid #ddd;"><b>✅ Working Days Applied</b></td>
-                        <td style="padding:8px;border:1px solid #ddd;color:green;font-size:16px;"><b>${working_days} days</b></td>
-                    </tr>
-                </table>
-            `,
-            indicator: 'green'
-        });
-    } else {
-        frappe.show_alert({
-            message: `📅 Total Working Days: ${working_days}`,
-            indicator: 'green'
-        });
-    }
+    // ✅ Always one single popup via show_popup
+    show_popup({
+        title: '📅 Leave Duration Summary',
+        message: `
+            <table style="width:100%;border-collapse:collapse;">
+                <tr style="background:#f0f4ff;">
+                    <td style="padding:8px;border:1px solid #ddd;">
+                        <b>Total Calendar Days</b>
+                    </td>
+                    <td style="padding:8px;border:1px solid #ddd;">
+                        ${total_calendar} days
+                    </td>
+                </tr>
+                ${weekend_text}
+                ${holiday_text}
+                <tr style="background:#f0fff4;">
+                    <td style="padding:8px;border:1px solid #ddd;">
+                        <b>✅ Working Days Applied</b>
+                    </td>
+                    <td style="padding:8px;border:1px solid #ddd;
+                               color:green;font-size:16px;">
+                        <b>${working_days} days</b>
+                    </td>
+                </tr>
+            </table>
+        `,
+        indicator: 'green'
+    });
 
     toggle_document_field(frm);
 }
@@ -325,8 +370,15 @@ function toggle_document_field(frm) {
     frm.set_df_property('documents', 'reqd', show ? 1 : 0);
     frm.refresh_field('documents');
 
+    // ✅ Only show document popup if not already showing another popup
     if (show && message) {
-        frappe.show_alert({ message: message, indicator: 'orange' });
+        setTimeout(function() {
+            show_popup({
+                title: '📎 Document Required',
+                message: message,
+                indicator: 'orange'
+            });
+        }, 500);
     }
 }
 
@@ -337,8 +389,9 @@ function toggle_document_field(frm) {
 function show_leave_type_info(frm) {
     if (frm.doc.leave_type_name && LEAVE_LIMITS[frm.doc.leave_type_name]) {
         let limit = LEAVE_LIMITS[frm.doc.leave_type_name];
-        frappe.show_alert({
-            message: `ℹ️ ${frm.doc.leave_type_name}: Max ${limit.label} per application`,
+        show_popup({
+            title: 'ℹ️ Leave Type Info',
+            message: `<b>${frm.doc.leave_type_name}</b>: Maximum <b>${limit.label}</b> per application`,
             indicator: 'blue'
         });
     }
@@ -390,14 +443,49 @@ function check_balance(frm) {
             callback: function(r) {
                 if (r.message && r.message.length > 0) {
                     let data = r.message[0];
-                    let color = data.remaining_leaves > 3 ? 'green' : 'orange';
-                    frappe.show_alert({
-                        message: `🗂️ Balance — Total: ${data.total_leaves} | Used: ${data.used_leave} | Remaining: ${data.remaining_leaves}`,
-                        indicator: color
+                    let remaining = data.remaining_leaves || 0;
+                    let indicator = remaining > 3 ? 'green' : 'orange';
+
+                    show_popup({
+                        title: '🗂️ Leave Balance',
+                        message: `
+                            <table style="width:100%;border-collapse:collapse;">
+                                <tr style="background:#f0f4ff;">
+                                    <td style="padding:8px;border:1px solid #ddd;">
+                                        <b>Total Leaves</b>
+                                    </td>
+                                    <td style="padding:8px;border:1px solid #ddd;
+                                               font-weight:700;">
+                                        ${data.total_leaves}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:8px;border:1px solid #ddd;">
+                                        <b>Used Leaves</b>
+                                    </td>
+                                    <td style="padding:8px;border:1px solid #ddd;
+                                               color:#e67e00;font-weight:700;">
+                                        ${data.used_leave}
+                                    </td>
+                                </tr>
+                                <tr style="background:#f0fff4;">
+                                    <td style="padding:8px;border:1px solid #ddd;">
+                                        <b>Remaining Leaves</b>
+                                    </td>
+                                    <td style="padding:8px;border:1px solid #ddd;
+                                               color:${remaining > 3 ? 'green' : '#e67e00'};
+                                               font-size:16px;font-weight:700;">
+                                        ${remaining}
+                                    </td>
+                                </tr>
+                            </table>
+                        `,
+                        indicator: indicator
                     });
                 } else {
-                    frappe.show_alert({
-                        message: '⚠️ No leave balance found for this employee',
+                    show_popup({
+                        title: '⚠️ No Balance Found',
+                        message: `No leave balance record found for this employee for <b>${frm.doc.leave_type_name}</b>.<br>Please create a Leave Balance record first.`,
                         indicator: 'red'
                     });
                 }

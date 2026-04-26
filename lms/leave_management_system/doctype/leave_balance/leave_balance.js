@@ -1,6 +1,12 @@
 frappe.ui.form.on('Leave Balance', {
 
-    // Correct trigger — employee_id not employee
+    onload: function(frm) {
+        // ✅ Auto fill year on new form
+        if (frm.is_new() && !frm.doc.year) {
+            frm.set_value('year', new Date().getFullYear());
+        }
+    },
+
     employee_id: function(frm) {
         if (frm.doc.employee_id) {
             frappe.db.get_value(
@@ -30,7 +36,6 @@ function calculate_remaining(frm) {
     let total = frm.doc.total_leaves || 0;
     let used = frm.doc.used_leave || 0;
     let remaining = total - used;
-
     if (remaining < 0) {
         frappe.msgprint({
             title: 'Invalid',
@@ -40,6 +45,5 @@ function calculate_remaining(frm) {
         frm.set_value('used_leave', 0);
         return;
     }
-
     frm.set_value('remaining_leaves', remaining);
 }
